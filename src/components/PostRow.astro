@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { CATEGORIES } from '../config';
+import { formatDate, readingTime } from '../lib/format';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+---
+
+<article class="list-item">
+  <time class="list-date" datetime={post.data.pubDate.toISOString()}>
+    {formatDate(post.data.pubDate)}
+  </time>
+  <div class="list-body">
+    <h3>
+      <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+    </h3>
+    <p>{post.data.description}</p>
+    <div class="list-foot">
+      <span>{CATEGORIES[post.data.category].label}</span>
+      {post.data.tags.slice(0, 2).map((tag) => <span>#{tag}</span>)}
+      <span>约 {readingTime(post.body)} 分钟</span>
+    </div>
+  </div>
+  <span class="list-arrow" aria-hidden="true">→</span>
+</article>

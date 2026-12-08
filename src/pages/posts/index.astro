@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostRow from '../../components/PostRow.astro';
+import { CATEGORIES } from '../../config';
+
+const posts = (
+  await getCollection('posts', ({ data }) => !data.draft)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))];
+---
+
+<Base title="全部手记" description="按时间排列的全部文章：市场观察、交易复盘、选股笔记和交易随笔。">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">ARCHIVE · 全部手记</p>
+      <h1 class="page-title">写在收盘之后</h1>
+      <p class="page-dek">
+        市场观察、复盘、选股记录和一些交易里的杂想。按时间倒序排列，没有固定的更新频率，只有想清楚的时候才写。
+      </p>
+      <p class="page-count">{posts.length} 篇 · 自 {years[years.length - 1]} 年起</p>
+    </header>
+
+    <div class="filter-bar">
+      <a class="chip" href="/posts/">全部</a>
+      {
+        Object.entries(CATEGORIES).map(([key, value]) => (
+          <a class="chip" href={`/categories/${key}/`}>{value.label}</a>
+        ))
+      }
+      <a class="chip" href="/tags/">全部标签</a>
+    </div>
+
+    {
+      years.map((year) => (
+        <section class="year-block">
+          <h2 class="year-title">{year}</h2>
+          <div class="article-list">
+            {posts
+              .filter((post) => post.data.pubDate.getFullYear() === year)
+              .map((post) => (
+                <PostRow post={post} />
+              ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>

@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Sparkline from '../components/Sparkline.astro';
+import { CATEGORIES } from '../config';
+import { formatDate, readingTime } from '../lib/format';
+import marketsData from '../data/markets.json';
+
+const posts = (
+  await getCollection('posts', ({ data }) => !data.draft)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const [featured, ...rest] = posts;
+const latest = rest.slice(0, 4);
+const picks = posts.filter((post) => post.data.category === 'picks').slice(0, 2);
+const markets = marketsData.instruments;
+
+const priceFmt = (value: number) =>
+  value.toLocaleString('zh-CN', {
+    minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
+    maximumFractionDigits: Number.isInteger(value) ? 0 : 2,
+  });
+---
+
+<Base>
+  <div class="wrap">
+    <section class="home-hero reveal">
+      {
+        featured && (
+          <div class="hero-lead">
+            <p class="kicker">
+              {CATEGORIES[featured.data.category].en} · {CATEGORIES[featured.data.category].label}
+            </p>
+            <h1 class="hero-title">
+              <a href={`/posts/${featured.id}/`}>{featured.data.title}</a>
+            </h1>
+            <p class="hero-dek">{featured.data.description}</p>
+            <div class="hero-meta">
+              <span class="mono">{formatDate(featured.data.pubDate)}</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="mono">约 {readingTime(featured.body)} 分钟</span>
+              <span class="dot" aria-hidden="true"></span>
+              <a class="mono link-underline" href={`/posts/${featured.id}/`}>阅读全文 →</a>
+            </div>
+          </div>
+        )
+      }
+
+      <aside class="hero-side">
+        <div class="side-head">
+          <h2>行情速览</h2>
+          <span class="mono">收盘</span>
+        </div>
+        <div class="market-grid">
+          {
+            markets.map((market) => {
+              const up = market.change >= 0;
+              return (
+                <div class="market-row">
+                  <div>
+                    <div class="market-name">
+                      <strong>{market.name}</strong>
+                      <span>{market.code}</span>
+                    </div>
+                    <Sparkline values={market.series} tone={up ? 'up' : 'down'} />
+                  </div>
+                  <div class="market-quote">
+                    <span>{priceFmt(market.price)}</span>
+                    <span class:list={['market-change', up ? 'up' : 'down']}>
+                      {up ? '+' : ''}
+                      {market.changePct.toFixed(2)}%
+                    </span>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+        <p class="side-note">
+          数据为演示快照 · 截至 {marketsData.asOf}
+          <br />仅作记录，不构成投资建议
+        </p>
+      </aside>
+    </section>
+
+    <section class="section reveal reveal-2">
+      <div class="section-head">
+        <h2>最新手记</h2>
+        <a class="more link-underline" href="/posts/">全部 {posts.length} 篇</a>
+      </div>
+      <div class="article-list">
+        {
+          latest.map((post) => (
+            <article class="list-item">
+              <time class="list-date" datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate)}
+              </time>
+              <div class="list-body">
+                <h3>
+                  <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                </h3>
+                <p>{post.data.description}</p>
+                <div class="list-foot">
+                  <span>{CATEGORIES[post.data.category].label}</span>
+                  {post.data.tags.slice(0, 2).map((tag) => (
+                    <span>#{tag}</span>
+                  ))}
+                  <span>约 {readingTime(post.body)} 分钟</span>
+                </div>
+              </div>
+              <span class="list-arrow" aria-hidden="true">→</span>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <p class="band-label">本期手记 · Note</p>
+      <blockquote>
+        “市场永远不缺机会，缺的是机会来的时候，账户还在。”
+        <cite>—— 写在十二月的一次回撤之后</cite>
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="section">
+      <div class="section-head">
+        <h2>选股笔记</h2>
+        <a class="more link-underline" href="/categories/picks/">更多筛选记录</a>
+      </div>
+      <div class:list={["picks-grid", picks.length === 1 ? "single" : ""]}>
+        {
+          picks.map((post, index) => (
+            <article class="pick">
+              <span class="pick-index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3>
+                  <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                </h3>
+                <div class="pick-meta">
+                  <span>{formatDate(post.data.pubDate)}</span>
+                  <span>{CATEGORIES[post.data.category].label}</span>
+                </div>
+                <p>{post.data.description}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</Base>

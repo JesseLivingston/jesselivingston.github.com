@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostRow from '../../components/PostRow.astro';
+import { CATEGORIES, type CategoryKey } from '../../config';
+
+export function getStaticPaths() {
+  return (Object.keys(CATEGORIES) as CategoryKey[]).map((category) => ({
+    params: { category },
+  }));
+}
+
+const key = Astro.params.category as CategoryKey;
+const meta = CATEGORIES[key];
+
+if (!meta) {
+  return Astro.redirect('/posts/');
+}
+
+const posts = (
+  await getCollection('posts', ({ data }) => !data.draft && data.category === key)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Base title={meta.label} description={`${meta.label}：${meta.en}，收盘手记的文章分类。`}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">{meta.en} · 栏目</p>
+      <h1 class="page-title">{meta.label}</h1>
+      <p class="page-dek">
+        {key === 'commentary' && '盘面、品种与宏观的即时观察。不追求完整，只记录当下看到的变量和应对。'}
+        {key === 'review' && '把一段行情拆开看：结构、基差、库存和资金，复盘做对了什么、做错了什么。'}
+        {key === 'picks' && '按照固定条件筛选出来的观察名单。先记录，再跟踪，不构成买入建议。'}
+        {key === 'notes' && '关于交易纪律、仓位和心态的杂想。没有行情，只有人。'}
+      </p>
+      <p class="page-count">{posts.length} 篇手记</p>
+    </header>
+
+    <div class="filter-bar">
+      <a class="chip" href="/posts/">全部</a>
+      {
+        (Object.entries(CATEGORIES) as [CategoryKey, (typeof CATEGORIES)[CategoryKey]][]).map(
+          ([catKey, value]) => (
+            <a class:list={['chip', catKey === key ? 'chip-accent' : '']} href={`/categories/${catKey}/`}>
+              {value.label}
+            </a>
+          ),
+        )
+      }
+    </div>
+
+    <div class="article-list">
+      {posts.map((post) => <PostRow post={post} />)}
+    </div>
+
+    {posts.length === 0 && <p class="page-dek">这个栏目还没有文章。</p>}
+  </div>
+</Base>

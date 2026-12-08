@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const counts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  }
+}
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'));
+---
+
+<Base title="全部标签" description="按标签浏览收盘手记：品种、方法与交易主题。">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">TAGS · 标签</p>
+      <h1 class="page-title">按标签翻</h1>
+      <p class="page-dek">品种、方法、交易主题。标签是随手记下的索引，不保证体系化。</p>
+      <p class="page-count">{tags.length} 个标签</p>
+    </header>
+
+    <div class="filter-bar">
+      {
+        tags.map(([tag, count]) => (
+          <a class="chip" href={`/tags/${encodeURIComponent(tag)}/`}>
+            #{tag} <span class="mono" style="margin-left:.35rem">{count}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>
