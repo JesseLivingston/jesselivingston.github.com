@@ -48,7 +48,8 @@ const jsonLd = {
 
 <Base title={post.data.title} description={post.data.description} ogType="article">
   <div class="wrap">
-    <header class="post-header">
+    <div class:list={['post-hero', post.data.cover ? '' : 'no-cover']}>
+      <header class="post-header">
       <p class="kicker">
         <a href={`/categories/${post.data.category}/`}>{category.en} · {category.label}</a>
       </p>
@@ -66,8 +67,15 @@ const jsonLd = {
             <span>修订于 {formatDate(post.data.updatedDate)}</span>
           </>
         )}
-      </div>
-    </header>
+        </div>
+      </header>
+
+      {post.data.cover && (
+        <figure class="post-cover">
+          <img src={post.data.cover} alt={post.data.coverAlt ?? ''} loading="eager" />
+        </figure>
+      )}
+    </div>
 
     <div class:list={['post-layout', hasToc ? '' : 'no-toc']}>
       <article class="article-body">
@@ -81,7 +89,7 @@ const jsonLd = {
           </div>
 
           <p class="disclaimer">
-            本文为个人交易记录与研究笔记，所有观点仅代表作者当下的判断，可能随时改变。文中提及的任何品种、标的均不构成投资建议。市场有风险，决策需独立。
+            以上只是个人记录，不一定对，也不构成投资建议。市场有风险，买卖自己决定。
           </p>
 
           <nav class="post-nav" aria-label="文章翻页">

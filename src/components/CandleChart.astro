@@ -15,9 +15,22 @@ interface Props {
   unit?: string;
   no?: string;
   title?: string;
+  ma?: number[];
+  maLabel?: string;
+  showVolume?: boolean;
 }
 
-const { bars, caption = '', source = '', unit = '', no = '', title = '行情图' } = Astro.props;
+const {
+  bars,
+  caption = '',
+  source = '',
+  unit = '',
+  no = '',
+  title = '行情图',
+  ma,
+  maLabel = 'MA60',
+  showVolume = true,
+} = Astro.props;
 
 const width = 720;
 const padL = 48;
@@ -25,15 +38,16 @@ const padR = 66;
 const padT = 16;
 const padB = 22;
 const priceH = 238;
-const volH = 52;
-const gap = 18;
+const volumeH = showVolume && bars.some((bar) => bar.v != null) ? 52 : 0;
+const gap = volumeH ? 18 : 0;
 
 const plotW = width - padL - padR;
 
+const maValues = (ma ?? []).slice(0, bars.length).filter((value) => Number.isFinite(value));
 const highs = bars.map((b) => b.h);
 const lows = bars.map((b) => b.l);
-const rawMax = Math.max(...highs);
-const rawMin = Math.min(...lows);
+const rawMax = Math.max(...highs, ...maValues);
+const rawMin = Math.min(...lows, ...maValues);
 const padRange = (rawMax - rawMin || rawMax * 0.02) * 0.06;
 const priceMax = rawMax + padRange;
 const priceMin = rawMin - padRange;
@@ -47,7 +61,7 @@ const maxVol = Math.max(1, ...bars.map((b) => b.v ?? 0));
 
 const x = (i: number) => padL + step * (i + 0.5);
 const y = (price: number) => padT + ((priceMax - price) / priceSpan) * priceH;
-const volHeight = (v: number) => ((v ?? 0) / maxVol) * volH;
+const volHeight = (v: number) => ((v ?? 0) / maxVol) * volumeH;
 
 const decimals = rawMax >= 1000 ? 0 : rawMax >= 100 ? 1 : 2;
 const fmt = (v: number) =>
@@ -65,14 +79,22 @@ const labelIndices = Array.from(
   new Set([0, Math.floor((bars.length - 1) / 3), Math.floor(((bars.length - 1) * 2) / 3), bars.length - 1]),
 ).filter((i) => i >= 0);
 
-const shortDate = (d: string) => d.slice(5).replace('-', '.');
+const spanDays =
+  (new Date(bars[bars.length - 1].d).getTime() - new Date(bars[0].d).getTime()) / (1000 * 60 * 60 * 24);
+const shortDate = (d: string) =>
+  spanDays > 240 ? d.slice(0, 7).replace('-', '.') : d.slice(5).replace('-', '.');
 
 const last = bars[bars.length - 1];
 const lastColor = last.c >= last.o ? 'var(--color-up)' : 'var(--color-down)';
-const total = bars.reduce((sum, b) => sum + (b.v ?? 0), 0);
 const summary = `${title}，${bars[0].d} 至 ${last.d}，收盘 ${fmt(last.c)}${unit ? ' ' + unit : ''}`;
 
-const svgHeight = padT + priceH + gap + volH + padB;
+const maPoints = (ma ?? [])
+  .slice(0, bars.length)
+  .map((value, index) => (Number.isFinite(value) ? `${x(index).toFixed(2)},${y(value).toFixed(2)}` : null))
+  .filter((point): point is string => point !== null);
+const maPath = maPoints.length > 1 ? `M${maPoints.join(' L')}` : '';
+
+const svgHeight = padT + priceH + (volumeH ? gap + volumeH : 0) + padB;
 ---
 
 <figure class="chart-figure">
@@ -149,10 +171,10 @@ const svgHeight = padT + priceH + gap + volH + padB;
                 stroke={color}
                 stroke-width="1"
               />
-              {bar.v != null && (
+              {volumeH > 0 && bar.v != null && (
                 <rect
                   x={x(i) - candleW / 2}
-                  y={volTop + volH - vh}
+                  y={volTop + volumeH - vh}
                   width={candleW}
                   height={vh}
                   fill={color}
@@ -163,6 +185,18 @@ const svgHeight = padT + priceH + gap + volH + padB;
           );
         })
       }
+
+      {maPath && (
+        <path
+          d={maPath}
+          fill="none"
+          stroke="var(--color-ink)"
+          stroke-width="1.2"
+          stroke-dasharray="4 3"
+          opacity="0.65"
+          stroke-linejoin="round"
+        />
+      )}
 
       <line
         x1={padL}
@@ -209,16 +243,18 @@ const svgHeight = padT + priceH + gap + volH + padB;
         ))
       }
 
-      <text
-        x={padL}
-        y={volTop - 5}
-        font-size="10"
-        fill="var(--color-rule)"
-        font-family="var(--font-mono)"
-        letter-spacing="1"
-      >
-        VOL
-      </text>
+      {volumeH > 0 && (
+        <text
+          x={padL}
+          y={volTop - 5}
+          font-size="10"
+          fill="var(--color-rule)"
+          font-family="var(--font-mono)"
+          letter-spacing="1"
+        >
+          VOL
+        </text>
+      )}
     </svg>
   </div>
   <figcaption>

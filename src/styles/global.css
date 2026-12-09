@@ -316,6 +316,10 @@ svg {
   letter-spacing: -0.005em;
 }
 
+.hero-title-long {
+  font-size: clamp(2.2rem, 3.8vw, 3.5rem);
+}
+
 .hero-title a {
   background-image: linear-gradient(var(--color-ink), var(--color-ink));
   background-repeat: no-repeat;
@@ -453,6 +457,76 @@ svg {
   letter-spacing: 0.08em;
   line-height: 1.8;
   color: var(--color-muted);
+}
+
+.hero-cover {
+  margin: 0;
+}
+
+.hero-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--color-ink);
+}
+
+.hero-cover figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.side-intro {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--color-ink-soft);
+}
+
+.side-list {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-rule);
+}
+
+.side-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px dotted var(--color-rule);
+}
+
+.side-list a {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+}
+
+.side-list a:hover {
+  color: var(--color-accent);
+}
+
+.side-list span {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+.side-about {
+  display: inline-block;
+  margin-top: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
 }
 
 /* ---------- sections ---------- */
@@ -831,6 +905,41 @@ a.chip:hover {
   font-size: 0.6875rem;
 }
 
+/* article opening */
+
+.post-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(18rem, 30vw, 26rem);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.post-hero.no-cover {
+  display: block;
+}
+
+.post-hero .post-header {
+  max-width: none;
+  padding-block: 0;
+}
+
+.post-hero.no-cover .post-header {
+  max-width: var(--measure);
+}
+
+.post-cover {
+  margin: 0;
+}
+
+.post-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--color-rule);
+}
+
 /* article body */
 
 .article-body {
@@ -1125,11 +1234,9 @@ a.chip:hover {
 
 /* ---------- about ---------- */
 
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(2rem, 4vw, 3.5rem) 4rem;
+.about-solo {
+  max-width: 43rem;
+  padding-block: clamp(2rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
 }
 
 .about-body {
@@ -1162,42 +1269,33 @@ a.chip:hover {
   margin: 0.4em 0;
 }
 
-.colophon {
-  align-self: start;
-  padding: 1.4rem 1.5rem;
-  border: 1px solid var(--color-ink);
-  background: var(--color-paper-soft);
+/* ---------- empty states ---------- */
+
+.empty-state {
+  padding: 2.5rem 0 3rem;
+  border-bottom: 1px solid var(--color-rule);
 }
 
-.colophon h2 {
-  margin: 0 0 0.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
+.section .empty-state {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.empty-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
   font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+}
+
+.empty-state p {
+  margin: 0.35rem 0;
+  font-family: var(--font-serif);
   color: var(--color-muted);
 }
 
-.colophon dl {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.5rem 1rem;
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  line-height: 1.7;
-}
-
-.colophon dt {
-  color: var(--color-muted);
-  letter-spacing: 0.08em;
-}
-
-.colophon dd {
-  margin: 0;
-  color: var(--color-ink-soft);
-  word-break: break-word;
+.empty-hint {
+  font-size: 0.9rem;
 }
 
 /* ---------- footer ---------- */
@@ -1340,6 +1438,14 @@ a.chip:hover {
     column-gap: 2rem;
   }
 
+  .post-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .post-cover {
+    order: -1;
+  }
+
   .post-layout {
     grid-template-columns: 1fr;
   }
@@ -1347,10 +1453,6 @@ a.chip:hover {
   .toc {
     position: static;
     display: none;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
   }
 
   .band .wrap {

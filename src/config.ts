@@ -3,13 +3,12 @@ export const SITE = {
   titleEn: 'AFTER THE CLOSE',
   description:
     '关于股票与期货的个人观察：盘后复盘、品种研究、少量选股，以及交易里的杂想。',
-  author: 'Jesse',
-  email: '',
+  author: '陈师傅',
   url: 'https://jesselivingston.github.io',
   locale: 'zh-CN',
   period: '丙午年 · 冬',
   location: '上海',
-  issue: '第 012 期',
+  issue: '试刊号',
 };
 
 export const CATEGORIES = {

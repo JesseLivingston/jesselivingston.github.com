@@ -21,12 +21,21 @@ pnpm preview    # 预览 dist/
 
 要求 Node >= 22.23.4（CI 使用 Node 24）。
 
+## 发布流程（重要）
+
+1. 本地运行 `pnpm dev`，在浏览器里预览；
+2. 等内容和排版确认无误后，再执行 `pnpm build` 自检；
+3. 自检通过后 commit，并 push 到 `master`；
+4. GitHub Actions 自动构建并发布。
+
+**在预览确认之前，不要 commit / push。**
+
 ## 目录
 
 ```
 src/
 ├─ content/posts/      文章（.md / .mdx）
-├─ data/               行情数据快照（JSON）
+├─ data/               行情数据快照（JSON，按需添加）
 ├─ components/         Header、Footer、图表等组件
 ├─ layouts/Base.astro  全站布局
 ├─ pages/              路由页面
@@ -69,14 +78,41 @@ import CandleChart from '../../components/CandleChart.astro';
 
 ### 生成内容
 
-`scripts/demo-data.py` 只用于生成演示行情数据。后续的发布流程是：
+真实内容的生成流程：
 
 1. 由主项目的计算/生成脚本产出文章 MDX 与小体积图表数据；
 2. 图片放到 `public/` 下按年月归档，避免把原始数据目录提交进仓库；
-3. 本地 `pnpm build` 自检，`git commit` 后推送 `master`；
-4. GitHub Actions 自动构建并发布，约 1–2 分钟生效。
+3. 本地预览确认后，再构建、提交和推送。
 
 不要提交 `node_modules/`、`dist/`、`.astro/`，也避免提交大体积原始行情数据。
+
+## 封面图（LiblibAI 星流）
+
+每篇文章的封面用 LiblibAI 生成，提示词和调用代码在主项目根目录（本仓库的上一级）的 `sitegen/`：
+
+1. 把 AccessKey / SecretKey 写到 `sitegen/.env`（不要提交）：
+   ```
+   LIBLIB_ACCESS_KEY=...
+   LIBLIB_SECRET_KEY=...
+   ```
+2. 每篇文章单独写一个提示词文件：`sitegen/prompts/<slug>.txt`。提示词要具体到人物、服装、场景、光线、镜头、色调、构图，明确成年、非裸露。
+3. 先 dry-run 检查：
+   ```bash
+   python3 sitegen/generate_cover.py --slug <slug> --prompt-file sitegen/prompts/<slug>.txt --dry-run
+   ```
+4. 实际生成并保存到 `public/covers/<slug>.png`：
+   ```bash
+   python3 sitegen/generate_cover.py --slug <slug> --prompt-file sitegen/prompts/<slug>.txt
+   ```
+5. 在文章 frontmatter 里加：
+   ```yaml
+   cover: /covers/<slug>.png
+   coverAlt: 一句话描述
+   ```
+
+接口说明见 [LiblibAI API 文档](https://resonate.feishu.cn/wiki/UAMVw67NcifQHukf8fpccgS5n6d)：
+`https://openapi.liblibai.cloud`，查询参数签名（HMAC-SHA1 + URL-safe Base64），
+文生图 `POST /api/generate/webui/text2img`，轮询 `POST /api/generate/webui/status`。
 
 ## 部署
 
@@ -85,4 +121,4 @@ import CandleChart from '../../components/CandleChart.astro';
 
 ## 内容声明
 
-站内所有内容为个人交易记录，不构成投资建议。
+站内内容为个人记录，不构成投资建议。

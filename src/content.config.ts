@@ -11,6 +11,8 @@ const posts = defineCollection({
     updatedDate: z.coerce.date().optional(),
     category: z.enum(['commentary', 'review', 'picks', 'notes']),
     tags: z.array(z.string()).default([]),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });

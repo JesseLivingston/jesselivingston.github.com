@@ -21,14 +21,21 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
       <p class="page-count">{tags.length} 个标签</p>
     </header>
 
-    <div class="filter-bar">
-      {
-        tags.map(([tag, count]) => (
-          <a class="chip" href={`/tags/${encodeURIComponent(tag)}/`}>
-            #{tag} <span class="mono" style="margin-left:.35rem">{count}</span>
-          </a>
-        ))
-      }
-    </div>
+    {
+      tags.length > 0 ? (
+        <div class="filter-bar">
+          {tags.map(([tag, count]) => (
+            <a class="chip" href={`/tags/${encodeURIComponent(tag)}/`}>
+              #{tag} <span class="mono" style="margin-left:.35rem">{count}</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p class="empty-title">还没有标签</p>
+          <p>等有文章了，标签会自动汇总到这里。</p>
+        </div>
+      )
+    }
   </div>
 </Base>

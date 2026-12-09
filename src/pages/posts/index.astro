@@ -19,7 +19,9 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
       <p class="page-dek">
         市场观察、复盘、选股记录和一些交易里的杂想。按时间倒序排列，没有固定的更新频率，只有想清楚的时候才写。
       </p>
-      <p class="page-count">{posts.length} 篇 · 自 {years[years.length - 1]} 年起</p>
+      <p class="page-count">
+        {posts.length} 篇{posts.length > 0 ? ` · 自 ${years[years.length - 1]} 年起` : ''}
+      </p>
     </header>
 
     <div class="filter-bar">
@@ -33,18 +35,25 @@ const years = [...new Set(posts.map((post) => post.data.pubDate.getFullYear()))]
     </div>
 
     {
-      years.map((year) => (
-        <section class="year-block">
-          <h2 class="year-title">{year}</h2>
-          <div class="article-list">
-            {posts
-              .filter((post) => post.data.pubDate.getFullYear() === year)
-              .map((post) => (
-                <PostRow post={post} />
-              ))}
-          </div>
-        </section>
-      ))
+      posts.length > 0 ? (
+        years.map((year) => (
+          <section class="year-block">
+            <h2 class="year-title">{year}</h2>
+            <div class="article-list">
+              {posts
+                .filter((post) => post.data.pubDate.getFullYear() === year)
+                .map((post) => (
+                  <PostRow post={post} />
+                ))}
+            </div>
+          </section>
+        ))
+      ) : (
+        <div class="empty-state">
+          <p class="empty-title">这里还是空的</p>
+          <p>等第一篇写出来，会按时间排在这里。</p>
+        </div>
+      )
     }
   </div>
 </Base>

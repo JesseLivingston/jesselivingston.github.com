@@ -1,81 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
-
-const year = new Date().getFullYear();
 ---
 
-<Base title="关于" description="关于收盘手记：写什么、怎么更新、以及免责声明。">
+<Base title="关于" description={`关于${SITE.title}，以及写这些字的人。`}>
   <div class="wrap">
     <header class="page-head">
-      <p class="kicker">COLOPHON · 关于本站</p>
-      <h1 class="page-title">收盘之后，记一笔</h1>
-      <p class="page-dek">
-        这是一个人的行情笔记，不是媒体，也不是研究报告。写下来是为了把盘中的情绪和盘后的判断分开，顺便留个档案。
-      </p>
+      <p class="kicker">ABOUT · 关于</p>
+      <h1 class="page-title">你好，我是陈师傅</h1>
+      <p class="page-dek">平时看股票和期货，收盘后把想到的东西写在这里。</p>
     </header>
 
-    <div class="about-grid">
-      <div class="about-body">
-        <h2>写什么</h2>
-        <p>
-          大部分是股票和期货的盘后评论：今天看到了什么、哪些变量在变、自己的仓位怎么处理。偶尔会贴几张行情图，周线、日线、基差，或者一段时间的量能对比。
-        </p>
-        <p>
-          少部分是选股记录。有一套固定的筛选条件，筛完会逐只看行业和公告，最后留下一个观察名单。名单会更新，也会删除，不构成买入建议。
-        </p>
-        <p>
-          还有一些交易随笔，关于纪律、仓位和心态。这类文章没有行情，只有人在市场里的反应。
-        </p>
+    <div class="about-solo about-body">
+      <p>
+        白天看盘，晚上复盘，顺手把一些判断和图表记下来。这个站没什么宏大的目标，就是给自己留个地方，顺便给愿意看的人看。
+      </p>
+      <p>
+        写的内容主要是股票和期货的盘后评论，有时候贴一两张行情图，偶尔也放选股的结果。判断经常错，观点也会变，看到了就当个参考，别太当真。
+      </p>
+      <p>
+        我不太喜欢把话说得太满。行情怎么走，第二天就知道了；能提前说清楚的，往往只是自己的计划。
+      </p>
 
-        <h2>怎么更新</h2>
-        <p>
-          没有固定频率。想清楚的时候写，通常是一周两到三篇，行情剧烈的时候会多一些。所有内容以 Markdown / MDX 写成，构建成静态页面后发布，没有评论区和算法推荐。
-        </p>
+      <h2>联系</h2>
+      <p>想聊行情、聊方法，或者有不同看法，欢迎来找我。联系方式整理好之后会放在这里。</p>
 
-        <h2>关于作者</h2>
-        <p>
-          一个还在市场里学习的人。做过股票，也做期货，偏好用周线和日线看结构，用仓位控制风险。这里记录的是过程，不是结论；观点会随时改变，改了也不会特意声明。
-        </p>
-
-        <h2>免责声明</h2>
-        <p>
-          本站所有内容均为个人交易记录与研究笔记，不构成任何形式的投资建议或要约。文中提及的品种、标的、点位仅用于说明当时的判断，不代表任何推荐。市场有风险，投资决策请独立完成，并自行承担相应后果。
-        </p>
-
-        <h2>联系</h2>
-        <p>
-          有不同意见，欢迎到 GitHub 开 issue 交流。不接广告，不卖课，不代客理财。
-        </p>
-      </div>
-
-      <aside class="colophon">
-        <h2>版本信息</h2>
-        <dl>
-          <dt>站点</dt>
-          <dd>{SITE.title} / {SITE.titleEn}</dd>
-          <dt>作者</dt>
-          <dd>{SITE.author}</dd>
-          <dt>地点</dt>
-          <dd>{SITE.location}</dd>
-          <dt>构建</dt>
-          <dd>Astro · 静态生成</dd>
-          <dt>字体</dt>
-          <dd>Songti / PingFang / 等宽数字</dd>
-          <dt>更新</dt>
-          <dd>{year} · {SITE.period}</dd>
-          <dt>订阅</dt>
-          <dd><a class="link-underline" href="/rss.xml">RSS</a></dd>
-          <dt>源码</dt>
-          <dd>
-            <a
-              class="link-underline"
-              href="https://github.com/JesseLivingston/jesselivingston.github.com"
-              target="_blank"
-              rel="noreferrer">GitHub ↗</a>
-          </dd>
-        </dl>
-      </aside>
+      <h2>说明</h2>
+      <p>这里的内容都是个人记录，不构成投资建议。市场有风险，买卖自己决定，盈亏也自己承担。</p>
     </div>
   </div>
 </Base>
