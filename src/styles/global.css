@@ -297,7 +297,7 @@ svg {
 
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 21rem;
+  grid-template-columns: minmax(0, 1fr) 24rem;
   gap: clamp(2.5rem, 5vw, 5rem);
   padding-block: clamp(2rem, 4vw, 3.5rem);
   border-bottom: 1px solid var(--color-rule);
@@ -909,7 +909,7 @@ a.chip:hover {
 
 .post-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(18rem, 30vw, 26rem);
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 34vw, 30rem);
   gap: clamp(2rem, 4vw, 4rem);
   align-items: start;
   padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem);

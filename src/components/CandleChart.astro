@@ -17,6 +17,8 @@ interface Props {
   title?: string;
   ma?: number[];
   maLabel?: string;
+  ma2?: number[];
+  ma2Label?: string;
   showVolume?: boolean;
 }
 
@@ -29,6 +31,8 @@ const {
   title = '行情图',
   ma,
   maLabel = 'MA60',
+  ma2,
+  ma2Label = 'MA30',
   showVolume = true,
 } = Astro.props;
 
@@ -44,10 +48,11 @@ const gap = volumeH ? 18 : 0;
 const plotW = width - padL - padR;
 
 const maValues = (ma ?? []).slice(0, bars.length).filter((value) => Number.isFinite(value));
+const ma2Values = (ma2 ?? []).slice(0, bars.length).filter((value) => Number.isFinite(value));
 const highs = bars.map((b) => b.h);
 const lows = bars.map((b) => b.l);
-const rawMax = Math.max(...highs, ...maValues);
-const rawMin = Math.min(...lows, ...maValues);
+const rawMax = Math.max(...highs, ...maValues, ...ma2Values);
+const rawMin = Math.min(...lows, ...maValues, ...ma2Values);
 const padRange = (rawMax - rawMin || rawMax * 0.02) * 0.06;
 const priceMax = rawMax + padRange;
 const priceMin = rawMin - padRange;
@@ -93,6 +98,12 @@ const maPoints = (ma ?? [])
   .map((value, index) => (Number.isFinite(value) ? `${x(index).toFixed(2)},${y(value).toFixed(2)}` : null))
   .filter((point): point is string => point !== null);
 const maPath = maPoints.length > 1 ? `M${maPoints.join(' L')}` : '';
+
+const ma2Points = (ma2 ?? [])
+  .slice(0, bars.length)
+  .map((value, index) => (Number.isFinite(value) ? `${x(index).toFixed(2)},${y(value).toFixed(2)}` : null))
+  .filter((point): point is string => point !== null);
+const ma2Path = ma2Points.length > 1 ? `M${ma2Points.join(' L')}` : '';
 
 const svgHeight = padT + priceH + (volumeH ? gap + volumeH : 0) + padB;
 ---
@@ -194,6 +205,18 @@ const svgHeight = padT + priceH + (volumeH ? gap + volumeH : 0) + padB;
           stroke-width="1.2"
           stroke-dasharray="4 3"
           opacity="0.65"
+          stroke-linejoin="round"
+        />
+      )}
+
+      {ma2Path && (
+        <path
+          d={ma2Path}
+          fill="none"
+          stroke="var(--color-accent)"
+          stroke-width="1.2"
+          stroke-dasharray="2 3"
+          opacity="0.7"
           stroke-linejoin="round"
         />
       )}
