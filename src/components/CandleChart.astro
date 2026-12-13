@@ -19,6 +19,8 @@ interface Props {
   maLabel?: string;
   ma2?: number[];
   ma2Label?: string;
+  ma3?: number[];
+  ma3Label?: string;
   showVolume?: boolean;
 }
 
@@ -33,6 +35,8 @@ const {
   maLabel = 'MA60',
   ma2,
   ma2Label = 'MA30',
+  ma3,
+  ma3Label = 'MA20',
   showVolume = true,
 } = Astro.props;
 
@@ -49,10 +53,11 @@ const plotW = width - padL - padR;
 
 const maValues = (ma ?? []).slice(0, bars.length).filter((value) => Number.isFinite(value));
 const ma2Values = (ma2 ?? []).slice(0, bars.length).filter((value) => Number.isFinite(value));
+const ma3Values = (ma3 ?? []).slice(0, bars.length).filter((value) => Number.isFinite(value));
 const highs = bars.map((b) => b.h);
 const lows = bars.map((b) => b.l);
-const rawMax = Math.max(...highs, ...maValues, ...ma2Values);
-const rawMin = Math.min(...lows, ...maValues, ...ma2Values);
+const rawMax = Math.max(...highs, ...maValues, ...ma2Values, ...ma3Values);
+const rawMin = Math.min(...lows, ...maValues, ...ma2Values, ...ma3Values);
 const padRange = (rawMax - rawMin || rawMax * 0.02) * 0.06;
 const priceMax = rawMax + padRange;
 const priceMin = rawMin - padRange;
@@ -104,6 +109,12 @@ const ma2Points = (ma2 ?? [])
   .map((value, index) => (Number.isFinite(value) ? `${x(index).toFixed(2)},${y(value).toFixed(2)}` : null))
   .filter((point): point is string => point !== null);
 const ma2Path = ma2Points.length > 1 ? `M${ma2Points.join(' L')}` : '';
+
+const ma3Points = (ma3 ?? [])
+  .slice(0, bars.length)
+  .map((value, index) => (Number.isFinite(value) ? `${x(index).toFixed(2)},${y(value).toFixed(2)}` : null))
+  .filter((point): point is string => point !== null);
+const ma3Path = ma3Points.length > 1 ? `M${ma3Points.join(' L')}` : '';
 
 const svgHeight = padT + priceH + (volumeH ? gap + volumeH : 0) + padB;
 ---
@@ -217,6 +228,18 @@ const svgHeight = padT + priceH + (volumeH ? gap + volumeH : 0) + padB;
           stroke-width="1.2"
           stroke-dasharray="2 3"
           opacity="0.7"
+          stroke-linejoin="round"
+        />
+      )}
+
+      {ma3Path && (
+        <path
+          d={ma3Path}
+          fill="none"
+          stroke="var(--color-muted)"
+          stroke-width="1.1"
+          stroke-dasharray="7 3"
+          opacity="0.65"
           stroke-linejoin="round"
         />
       )}

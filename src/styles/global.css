@@ -820,6 +820,17 @@ a.chip:hover {
   letter-spacing: -0.005em;
 }
 
+.stock-meta {
+  margin: 0 0 1.1rem;
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
 .post-dek {
   max-width: 40rem;
   margin: 0 0 1.4rem;
