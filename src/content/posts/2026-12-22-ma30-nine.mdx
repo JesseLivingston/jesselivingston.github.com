@@ -1,0 +1,239 @@
+---
+title: 刚站上 30 周线
+description: 12 月 18 日筛出的 9 只：周线 MA30 压力刚结束、成交额前 550、仍在 MA60 下方超过 10%。9 只全部更接近 MA30，先看回踩，再看反弹。
+pubDate: 2026-12-22
+category: picks
+tags: ["30周线", "60周线", "压力结束", "回踩"]
+cover: /covers/2026-12-22-ma30-9.jpg
+coverAlt: 刚站上 30 周线的 9 只，周线观察封面
+---
+
+import w002031 from '../../data/charts/weekly/20261218-002031.SZ.json';
+import w300638 from '../../data/charts/weekly/20261218-300638.SZ.json';
+import w000818 from '../../data/charts/weekly/20261218-000818.SZ.json';
+import w688698 from '../../data/charts/weekly/20261218-688698.SH.json';
+import w603370 from '../../data/charts/weekly/20261218-603370.SH.json';
+import w600376 from '../../data/charts/weekly/20261218-600376.SH.json';
+import w300100 from '../../data/charts/weekly/20261218-300100.SZ.json';
+import w603169 from '../../data/charts/weekly/20261218-603169.SH.json';
+import w600115 from '../../data/charts/weekly/20261218-600115.SH.json';
+import CandleChart from '../../components/CandleChart.astro';
+
+截至 12 月 18 日收盘，按周线筛出来 9 只：
+
+- 周线 MA30 压力刚结束，压力结束段 `GR` 长度只有 1；
+- 周成交额排名前 550；
+- 周线 MA60 还在压力状态 `R`；
+- 收盘价距离 MA60 还有 10% 以上。
+
+这几只的位置很接近：都在 MA30 上方、都在 MA60 下方。把距离拆开看：
+
+- 距 MA30 =（收盘 - MA30）/ 收盘；
+- 距 MA60 =（MA60 - 收盘）/ 收盘。
+
+**9 只全部更接近 MA30，没有一只更接近 MA60。** 所以这次没有“先涨到 MA60、再回调到 MA30”的分支，统一按更接近 MA30 的路径看：**先回踩 MA30，蹲一下，再反弹，可能反弹到 MA60。** 首开股份是两个距离最接近的，但仍是 MA30 更近一点。
+
+| 代码 | 名称 | 收盘 | MA30 | MA60 | 距 MA30 | 距 MA60 | 周额排名 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| <a href="https://www.xueqiu.com/S/SZ002031" target="_blank" rel="noopener noreferrer">002031.SZ</a> | 巨轮智能 | 5.57 | 5.27 | 6.29 | 5.3% | 13.0% | 216 |
+| <a href="https://www.xueqiu.com/S/SZ300638" target="_blank" rel="noopener noreferrer">300638.SZ</a> | 广和通 | 19.57 | 19.18 | 22.96 | 2.0% | 17.3% | 236 |
+| <a href="https://www.xueqiu.com/S/SZ000818" target="_blank" rel="noopener noreferrer">000818.SZ</a> | 航锦科技 | 12.67 | 11.84 | 15.91 | 6.5% | 25.6% | 322 |
+| <a href="https://www.xueqiu.com/S/SH688698" target="_blank" rel="noopener noreferrer">688698.SH</a> | 伟创电气 | 47.07 | 46.21 | 63.75 | 1.8% | 35.4% | 401 |
+| <a href="https://www.xueqiu.com/S/SH603370" target="_blank" rel="noopener noreferrer">603370.SH</a> | 华新精科 | 34.16 | 31.44 | 38.98 | 8.0% | 14.1% | 416 |
+| <a href="https://www.xueqiu.com/S/SH600376" target="_blank" rel="noopener noreferrer">600376.SH</a> | 首开股份 | 3.72 | 3.25 | 4.36 | 12.7% | 17.3% | 430 |
+| <a href="https://www.xueqiu.com/S/SZ300100" target="_blank" rel="noopener noreferrer">300100.SZ</a> | 双林股份 | 23.00 | 22.85 | 29.05 | 0.6% | 26.3% | 460 |
+| <a href="https://www.xueqiu.com/S/SH603169" target="_blank" rel="noopener noreferrer">603169.SH</a> | 兰石重装 | 6.57 | 6.29 | 8.26 | 4.2% | 25.7% | 471 |
+| <a href="https://www.xueqiu.com/S/SH600115" target="_blank" rel="noopener noreferrer">600115.SH</a> | 中国东航 | 3.59 | 3.56 | 4.31 | 0.7% | 20.2% | 527 |
+
+## 01 巨轮智能（002031）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SZ002031" target="_blank" rel="noopener noreferrer">雪球 · 002031.SZ</a></p>
+
+<CandleChart
+  bars={w002031.bars}
+  ma={w002031.ma30}
+  ma2={w002031.ma60}
+  showVolume={false}
+  no="01"
+  title="巨轮智能周线"
+  caption="巨轮智能最近 60 周，虚线为 30 周线，点线为 60 周线。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+巨轮智能做轮胎模具、液压式硫化机、工业机器人和精密机床，轮胎装备是基本盘，机器人是弹性。轮胎厂出海、海外产能扩张，对它这种轮胎装备厂商是实打实的需求；机器人业务则更看订单和题材。
+
+技术上，收 5.57，MA30 5.27，MA60 6.29；距 MA30 5.3%，距 MA60 13.0%，MA30 更近。先看回踩 5.27 一带，缩量守住、蹲一下再反弹，第一目标看 6.29 的 60 周线；如果放量跌破 5.27，这个路线就先作废。
+
+## 02 广和通（300638）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SZ300638" target="_blank" rel="noopener noreferrer">雪球 · 300638.SZ</a></p>
+
+<CandleChart
+  bars={w300638.bars}
+  ma={w300638.ma30}
+  ma2={w300638.ma60}
+  showVolume={false}
+  no="02"
+  title="广和通周线"
+  caption="广和通最近 60 周，虚线为 30 周线，点线为 60 周线。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+广和通是无线通信模组和 AI 解决方案厂商，产品用在 5G、物联网、FWA、汽车电子等场景，属于通信设备里偏模组、终端连接的一环。
+
+技术上，收 19.57，MA30 19.18，MA60 22.96；距 MA30 只有 2.0%，距 MA60 17.3%，几乎是贴着 30 周线站上去的。先回调 19.18 附近，守住就是“下蹲”，再看 22.96 的 60 周线；因为离 MA30 很近，跌破 19.18 也会来得很快。
+
+## 03 航锦科技（000818）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SZ000818" target="_blank" rel="noopener noreferrer">雪球 · 000818.SZ</a></p>
+
+<CandleChart
+  bars={w000818.bars}
+  ma={w000818.ma30}
+  ma2={w000818.ma60}
+  showVolume={false}
+  no="03"
+  title="航锦科技周线"
+  caption="航锦科技最近 60 周，虚线为 30 周线，点线为 60 周线。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+航锦科技是化工、电子、智算三条线：化工以烧碱、环氧丙烷、聚醚为主，电子做厚膜集成电路和射频芯片，另外还有智算算力业务。化工部分看产品价差和周期，电子和智算更看订单落地。
+
+技术上，收 12.67，MA30 11.84，MA60 15.91；距 MA30 6.5%，距 MA60 25.6%。先看回踩 11.84，守住再反弹，60 周线 15.91 是这一轮的目标；如果 MA30 失守，化工周期和题材都救不了短线图形。
+
+## 04 伟创电气（688698）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SH688698" target="_blank" rel="noopener noreferrer">雪球 · 688698.SH</a></p>
+
+<CandleChart
+  bars={w688698.bars}
+  ma={w688698.ma30}
+  ma2={w688698.ma60}
+  showVolume={false}
+  no="04"
+  title="伟创电气周线"
+  caption="伟创电气最近 60 周，虚线为 30 周线，点线为 60 周线。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+伟创电气做变频器、伺服系统和 PLC 运动控制，属于工业自动化的核心部件，也在往人形机器人、具身智能方向延伸。
+
+技术上，收 47.07，MA30 46.21，MA60 63.75；距 MA30 只有 1.8%，距 MA60 35.4%。位置几乎贴着 30 周线，回踩空间很小；先看 46.21 能不能稳住，守住后再看 63.75 的 60 周线。35% 的空间不是一两周能走完的，中间一定会有反复。
+
+## 05 华新精科（603370）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SH603370" target="_blank" rel="noopener noreferrer">雪球 · 603370.SH</a></p>
+
+<CandleChart
+  bars={w603370.bars}
+  ma={w603370.ma30}
+  ma2={w603370.ma60}
+  showVolume={false}
+  no="05"
+  title="华新精科周线"
+  caption="华新精科上市以来的周线，虚线为 30 周线，点线为 60 周线。周线样本还不长。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+华新精科做精密冲压铁芯，产品用在新能源汽车驱动电机、微特电机、电气设备、点火线圈等，是国内精密冲压铁芯领域的主要厂商之一。公司 2025 年才上市，周线历史短，60 周线刚走出来的时间不久，这条线的参考意义要比老股票弱。
+
+技术上，收 34.16，MA30 31.44，MA60 38.98；距 MA30 8.0%，距 MA60 14.1%。先看回踩 31.44 的 30 周线，守住后可能反弹到 38.98 的 60 周线；但样本短、波动大，别把均线当得太精确。
+
+## 06 首开股份（600376）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SH600376" target="_blank" rel="noopener noreferrer">雪球 · 600376.SH</a></p>
+
+<CandleChart
+  bars={w600376.bars}
+  ma={w600376.ma30}
+  ma2={w600376.ma60}
+  showVolume={false}
+  no="06"
+  title="首开股份周线"
+  caption="首开股份最近 60 周，虚线为 30 周线，点线为 60 周线。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+首开股份是北京国资背景的房地产开发商，以住宅开发为主，还有商场、写字楼、酒店、长租公寓、养老、城市更新等物业经营业务。地产股看政策和销售，不是看单一技术线。
+
+技术上，收 3.72，MA30 3.25，MA60 4.36；距 MA30 12.7%，距 MA60 17.3%，是这 9 只里两个距离最接近的一只，但仍然是 MA30 更近。先看回踩 3.25 附近，守住后反弹看 4.36；如果地产政策没有配合，这种“先回踩”的走法可能直接变成破位。
+
+## 07 双林股份（300100）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SZ300100" target="_blank" rel="noopener noreferrer">雪球 · 300100.SZ</a></p>
+
+<CandleChart
+  bars={w300100.bars}
+  ma={w300100.ma30}
+  ma2={w300100.ma60}
+  showVolume={false}
+  no="07"
+  title="双林股份周线"
+  caption="双林股份最近 60 周，虚线为 30 周线，点线为 60 周线。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+双林股份做汽车精密零部件，核心是座椅水平驱动器（HDM）、座椅电机、轴承、内外饰和新能源电驱系统，也布局了人形机器人丝杠、关节模组。汽车客户和海内外 Tier1 是基本盘，机器人是新的想象空间。
+
+技术上，收 23.00，MA30 22.85，MA60 29.05；距 MA30 只有 0.6%，几乎就踩在 30 周线上；距 MA60 26.3%。先看 22.85 能不能继续托住，守住就是贴着线走，反弹看 29.05；跌破就很容易回到更低的平台。
+
+## 08 兰石重装（603169）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SH603169" target="_blank" rel="noopener noreferrer">雪球 · 603169.SH</a></p>
+
+<CandleChart
+  bars={w603169.bars}
+  ma={w603169.ma30}
+  ma2={w603169.ma60}
+  showVolume={false}
+  no="08"
+  title="兰石重装周线"
+  caption="兰石重装最近 60 周，虚线为 30 周线，点线为 60 周线。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+兰石重装是能源化工装备厂商，业务覆盖炼油、煤化工、核电、氢能、光热储能等装备，订单驱动属性强，行业景气度跟着能源资本开支走。
+
+技术上，收 6.57，MA30 6.29，MA60 8.26；距 MA30 4.2%，距 MA60 25.7%。先看回踩 6.29 的 30 周线，缩量守住后可能反弹到 8.26；如果跌破 6.29，说明这波只是反抽，先别急着等 60 周线。
+
+## 09 中国东航（600115）
+
+<p class="stock-meta"><a href="https://www.xueqiu.com/S/SH600115" target="_blank" rel="noopener noreferrer">雪球 · 600115.SH</a></p>
+
+<CandleChart
+  bars={w600115.bars}
+  ma={w600115.ma30}
+  ma2={w600115.ma60}
+  showVolume={false}
+  no="09"
+  title="中国东航周线"
+  caption="中国东航最近 60 周，虚线为 30 周线，点线为 60 周线。"
+  source="数据截至 2026-12-18 · 前复权"
+  unit="元"
+/>
+
+中国东航是三大航之一，以上海为枢纽运营国内、国际客运航线。航空股看客座率、票价、油价和汇率，盈利弹性大，但周期也重。
+
+技术上，收 3.59，MA30 3.56，MA60 4.31；距 MA30 0.7%，几乎贴着 30 周线；距 MA60 20.2%。先看回踩 3.56 能不能站住，守住后反弹看 4.31；航空股基本面权重更高，均线只是辅助。
+
+## 放在一起看
+
+这 9 只全部是“刚站上 30 周线、离 60 周线还有一段”的位置，没有一只是更接近 60 周线的。所以按你的规则，统一是：
+
+1. 先回踩 MA30，回到 30 周线附近；
+2. 缩量守住，蹲一下；
+3. 再反弹，可能去摸 MA60；
+4. 如果回踩时直接放量跌破 MA30，这条路径先不算。
+
+离 MA30 最近的伟创电气、双林股份、中国东航，回踩空间只有不到 1%—2%；广和通、兰石重装、巨轮智能也就几个点。首开股份的回踩空间最大，离 MA30 有 12.7%，同时它离 MA60 也只有 17.3%，弹性大，但失败的风险也最大。
+
+以上为个人记录，不构成投资建议。市场有风险，买卖自己决定。
