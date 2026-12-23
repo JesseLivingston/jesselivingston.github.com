@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import GiscusComments from '../../components/GiscusComments.astro';
 import { SITE, CATEGORIES } from '../../config';
 import { formatDate, readingTime } from '../../lib/format';
 
@@ -91,6 +92,8 @@ const jsonLd = {
           <p class="disclaimer">
             以上只是个人记录，不一定对，也不构成投资建议。市场有风险，买卖自己决定。
           </p>
+
+          <GiscusComments />
 
           <nav class="post-nav" aria-label="文章翻页">
             {newer ? (

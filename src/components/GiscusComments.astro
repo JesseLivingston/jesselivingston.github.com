@@ -1,0 +1,65 @@
+---
+// Giscus comments are backed by GitHub Discussions in this repository.
+// Each article pathname maps to its own discussion.
+---
+
+<section class="comments" aria-label="评论">
+  <div class="comments-head">
+    <h2>评论</h2>
+    <span class="comments-note">GitHub 账号登录</span>
+  </div>
+  <div class="giscus"></div>
+  <script
+    is:inline
+    src="https://giscus.app/client.js"
+    data-repo="JesseLivingston/jesselivingston.github.com"
+    data-repo-id="R_kgDOALbORw"
+    data-category="General"
+    data-category-id="DIC_kwDOALbOR84DOJjd"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+  ></script>
+</section>
+
+<style>
+  .comments {
+    margin-top: 2.6rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .comments-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .comments-head h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .comments-note {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    color: var(--color-muted);
+  }
+
+  .giscus {
+    min-height: 6rem;
+  }
+</style>
